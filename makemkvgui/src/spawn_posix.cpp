@@ -100,7 +100,7 @@ int SYS_posix_launch2(uintptr_t* ppid,char** argv,int fdstdin,int fdstdout,int f
         }
     }
 
-    err = posix_spawn(&pid,argv[0],&spawn_actions,&spawn_attr,argv,envp);
+    err = posix_spawnp(&pid,argv[0],&spawn_actions,&spawn_attr,argv,envp);
 
     if (ppid)
     {

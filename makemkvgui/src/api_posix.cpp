@@ -53,8 +53,6 @@ int ApSpawnApp(char* verstr, const char* AppName, uint64_t* stdh)
 
     if (AppName[0]==':')
     {
-        bool app_found = false;
-        const char* const* app_locations = ApGetAppLocations();
         const char* p_env = getenv("MAKEMKVCON");
 
         AppName++;
@@ -62,6 +60,13 @@ int ApSpawnApp(char* verstr, const char* AppName, uint64_t* stdh)
         if (p_env!=NULL)
         {
             strcpy(app_path,p_env);
+        } else {
+            strcpy(app_path,AppName);
+        }
+    } else {
+        strcpy(app_path,AppName);
+    }
+/*
             app_found = true;
         } else {
             for (size_t i=0;app_locations[i]!=NULL;i++)
@@ -104,7 +109,7 @@ int ApSpawnApp(char* verstr, const char* AppName, uint64_t* stdh)
         }
         strcpy(p,AppName);
     }
-
+*/
     strcpy(str_guiserver,"guiserver");
 
     argv[0]=app_path;

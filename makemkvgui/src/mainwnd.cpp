@@ -35,7 +35,7 @@ static const Qt::WindowFlags mainWindowFlags =
     Qt::MacWindowToolBarButtonHint |
     Qt::WindowMinMaxButtonsHint ;
 #else
-    0;
+    Qt::Widget;
 #endif
 
 MainWnd::MainWnd(CGUIApClient* App,const char* AppDir)

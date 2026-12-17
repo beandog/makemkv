@@ -121,7 +121,7 @@ void CDirSelectBox::SlotButtonPressed()
             if ( (dir.at(dlen-(alen+1))==QLatin1Char('/')) ||
                  (dir.at(dlen-(alen+1))==QLatin1Char('\\')) )
             {
-                if (dir.endsWith(appendName)) {
+                if (dir.endsWith(*appendName)) {
                     dir.chop(alen+1);
                 }
             }
